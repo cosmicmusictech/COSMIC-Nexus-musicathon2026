@@ -1,0 +1,77 @@
+Improve COSMIC Atlas Market Opportunities by turning the market card lists into carousels.
+
+Keep this lightweight and frontend-only to limit credits.
+
+DO NOT TOUCH:
+- APIs
+- backend logic
+- Musixmatch
+- Songstats
+- ElevenLabs
+- Cyanite
+- analysis engine
+- report generation
+- routing
+- Atlas scoring logic
+- Atlas map logic
+- other modules
+
+ONLY modify the Atlas Market Opportunities layout.
+
+CURRENT ISSUE:
+The Top Markets and Emerging Markets sections show many large cards at once, which feels overwhelming and text-heavy.
+
+GOAL:
+Make Atlas feel more interactive, visual, and easier to scan by showing fewer market cards at once.
+
+REQUIRED CHANGE:
+Replace the current stacked market card lists with two separate horizontal carousels:
+
+1. Top Markets carousel
+2. Emerging Markets carousel
+
+Each carousel should:
+- Show 2 cards at a time on desktop if space allows
+- Show 1 card at a time on tablet/mobile
+- Have left/right arrow controls
+- Have small pagination dots or position indicator
+- Support keyboard navigation if simple
+- Keep existing market card styling
+- Keep the existing “View Market Plan” expansion behavior
+
+IMPORTANT:
+Do not use a new carousel library.
+Build this using simple React state and existing components.
+
+CARD BEHAVIOR:
+- Cards should remain readable.
+- Do not shrink cards too much.
+- Keep each card compact.
+- If “View Market Plan” is opened, it should expand within the active carousel card or open the existing detail panel/drawer if that already exists.
+- Do not show too many cards vertically.
+
+MAP INTERACTION:
+Keep existing map interaction.
+When a user clicks a country on the map:
+- Scroll to the correct carousel
+- Move the carousel to the matching country card
+- Highlight the card briefly
+- Do not generate a new analysis
+
+VISUAL REQUIREMENTS:
+- Keep COSMIC dark/cosmic styling
+- Keep purple for Top Markets
+- Keep blue for Emerging Markets
+- Make arrows subtle but clearly clickable
+- Add a slight glow to the active card
+- No heavy animations
+
+CREDIT OPTIMIZATION:
+- Reuse existing market card component
+- Do not create new data structures unless necessary
+- No new dependencies
+- No new APIs
+- CSS and small React state changes only
+
+SUCCESS CRITERIA:
+Atlas should feel less overwhelming, easier to browse, and more like an interactive market discovery experience instead of a long list of report cards.

@@ -1,0 +1,149 @@
+Upgrade the visual design of COSMIC Nexus so the entire app feels clearly cosmic, musical, cinematic, and premium.
+
+This is a FRONTEND VISUAL DESIGN PASS ONLY.
+
+Do NOT:
+- Touch APIs
+- Touch backend logic
+- Touch Musixmatch, Songstats, ElevenLabs, or Cyanite logic
+- Change routes
+- Rebuild the app
+- Change the analysis engine
+- Add heavy animation libraries
+- Add Three.js
+- Add WebGL
+- Add video backgrounds
+
+Goal:
+The current UI still feels like a dark dashboard with small cosmic accents. I want the whole experience to feel like a premium music intelligence platform set inside a cosmic universe.
+
+Use the attached references as inspiration:
+- A futuristic music studio overlooking space
+- A galaxy/nebula view
+- Subtle musical notes and waveforms moving through space
+- Earth/global perspective
+- Deep purple, violet, magenta, electric blue, and soft gold lighting
+
+IMPORTANT:
+Make the homepage visually stronger too. The homepage currently was not adjusted enough.
+
+1. HOMEPAGE HERO
+
+Redesign only the visual atmosphere of the homepage hero.
+
+Add:
+- Cinematic galaxy/nebula background
+- Subtle planet horizon or deep-space glow
+- Soft musical notes or audio waveforms flowing through the background
+- Faint constellation lines
+- Gentle cosmic light gradients
+- Premium glassmorphism hero card or upload panel
+
+Keep the existing copy and functionality unless small visual layout improvements are needed.
+
+The homepage should immediately feel like:
+“an artist entering a musical universe.”
+
+2. GLOBAL COSMIC BACKGROUND
+
+Add a reusable global background component used across:
+- Homepage
+- Dashboard
+- Atlas
+- Aligned
+- Supernova
+- Data Sources modal
+
+The background should include:
+- Deep-space gradient
+- Faint nebula clouds
+- Small star field
+- Very subtle galaxy glow
+- Optional soft orbital lines
+
+Keep opacity controlled so text remains readable.
+
+3. MUSIC ELEMENTS
+
+Add subtle music elements throughout the app:
+- Thin audio wave lines
+- Small floating note particles
+- Waveform arcs
+- Music signal paths
+- Frequency-style decorative lines
+
+Use them sparingly and elegantly.
+
+No large icons.
+No cheesy music graphics.
+No clutter.
+
+4. MODULE-SPECIFIC VISUAL THEMES
+
+Atlas:
+Use world/earth/global signal visuals.
+Add subtle map-grid or global orbit lines.
+
+Aligned:
+Use orbital paths, constellation nodes, and connection lines.
+It should feel like people/collaborators are being aligned in a universe.
+
+Supernova:
+Use subtle energy pulses, starburst glow, and expanding wave rings.
+It should feel like fan energy spreading outward.
+
+5. HEADER AREAS
+
+The current module headers have minimal line graphics that feel too simple.
+
+Improve them with more atmospheric cosmic visuals:
+- faint galaxy glow behind title
+- soft constellation path
+- subtle musical signal line
+- no harsh random lines crossing text
+
+Make sure visuals do not overlap or obstruct headings, buttons, or text.
+
+6. CARDS
+
+Keep the existing card structure, but enhance visually:
+- subtle inner glow
+- faint nebula texture
+- soft border illumination
+- tiny constellation dots in corners
+- hover glow
+
+Do not make cards busy.
+
+7. PERFORMANCE
+
+Use lightweight CSS, SVGs, gradients, and pseudo-elements.
+
+Avoid heavy assets and libraries.
+
+If image assets are used, use only 1 optimized background asset max, preferably for the homepage hero.
+
+8. CREDIT LIMIT
+
+Keep this task focused on styling and reusable frontend components.
+
+Do not perform broad refactors.
+
+Do not rewrite page logic.
+
+Do not rebuild existing features.
+
+Make the smallest set of changes needed to make the app feel visually aligned with the COSMIC universe theme.
+
+Final result should feel:
+- Cosmic
+- Musical
+- Premium
+- Cinematic
+- Futuristic
+- Elegant
+- Not cluttered
+- Not childish
+
+Use images attached as references.
+

@@ -1,0 +1,901 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: COSMIC Nexus API - AI Artist Growth Intelligence Engine
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: analyses
+    description: Song analysis operations
+  - name: atlas
+    description: COSMIC Atlas - where to grow
+  - name: aligned
+    description: COSMIC Aligned - who to grow with
+  - name: supernova
+    description: COSMIC Supernova - superfan intelligence
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /analyses:
+    get:
+      operationId: listAnalyses
+      tags: [analyses]
+      summary: List all song analyses
+      responses:
+        "200":
+          description: List of analyses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Analysis"
+    post:
+      operationId: createAnalysis
+      tags: [analyses]
+      summary: Submit a song for analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalysisInput"
+      responses:
+        "201":
+          description: Analysis created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Analysis"
+
+  /analyses/{id}:
+    get:
+      operationId: getAnalysis
+      tags: [analyses]
+      summary: Get full analysis by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Full analysis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisFull"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteAnalysis
+      tags: [analyses]
+      summary: Delete an analysis
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /analyses/{id}/atlas:
+    get:
+      operationId: getAtlas
+      tags: [atlas]
+      summary: Get COSMIC Atlas results for an analysis
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Atlas intelligence
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AtlasResult"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /analyses/{id}/aligned:
+    get:
+      operationId: getAligned
+      tags: [aligned]
+      summary: Get COSMIC Aligned results for an analysis
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Aligned intelligence
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AlignedResult"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /analyses/{id}/supernova:
+    get:
+      operationId: getSupernova
+      tags: [supernova]
+      summary: Get COSMIC Supernova results for an analysis
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Supernova intelligence
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SupernovaResult"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /analyses/{id}/strategy:
+    get:
+      operationId: getStrategy
+      tags: [analyses]
+      summary: Get personalized growth strategy summary
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Growth strategy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StrategyResult"
+        "404":
+          description: Not found
+
+  /analyses/{id}/strategy/voice:
+    post:
+      operationId: synthesizeStrategyVoice
+      tags: [analyses]
+      summary: Synthesize the Nexus strategy summary to audio via the live ElevenLabs connector
+      description: >-
+        Returns spoken-audio (audio/mpeg) of the executive strategy summary when the
+        live ElevenLabs connector succeeds. On any failure (not connected, paid-tier
+        required, synthesis error) responds 502 with a JSON fallback payload instructing
+        the client to show the written briefing. Audio is streamed in real time and never cached.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Synthesized strategy audio
+          content:
+            audio/mpeg:
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: Not found
+        "502":
+          description: Voice synthesis unavailable — fall back to the written briefing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StrategyVoiceFallback"
+
+  /analyses/stats:
+    get:
+      operationId: getAnalysesStats
+      tags: [analyses]
+      summary: Get aggregate stats across all analyses
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysesStats"
+
+  /integrations:
+    get:
+      operationId: getIntegrations
+      tags: [integrations]
+      summary: Report connection status of partner intelligence APIs
+      responses:
+        "200":
+          description: Integration status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IntegrationsResponse"
+
+  /integrations/{id}/test:
+    post:
+      operationId: testIntegration
+      tags: [integrations]
+      summary: Run a live connection test against a partner intelligence API
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Connection test result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TestConnectionResult"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+    AnalysisInput:
+      type: object
+      required: [artistName, trackTitle]
+      properties:
+        artistName:
+          type: string
+          minLength: 1
+        trackTitle:
+          type: string
+          minLength: 1
+        customLyrics:
+          type: ["string", "null"]
+
+    Analysis:
+      type: object
+      required: [id, artistName, trackTitle, status, createdAt]
+      properties:
+        id:
+          type: integer
+        artistName:
+          type: string
+        trackTitle:
+          type: string
+        status:
+          type: string
+          enum: [pending, processing, complete, failed]
+        lyricsSource:
+          type: ["string", "null"]
+        musixmatchTrackId:
+          type: ["string", "null"]
+        songstatsSource:
+          type: ["string", "null"]
+        cyaniteSource:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    LyricalProfile:
+      type: object
+      required: [coreThemes, emotionalThemes, narrativeStructure, storytellingProfile, lyricalIdentity, keyPhrases, narrativePatterns, keywords, emotionalSignals, audienceSignals]
+      properties:
+        coreThemes:
+          type: array
+          description: Musixmatch lyrical themes
+          items:
+            type: string
+        emotionalThemes:
+          type: array
+          items:
+            type: string
+        narrativeStructure:
+          type: string
+        storytellingProfile:
+          type: string
+        lyricalIdentity:
+          type: string
+        keyPhrases:
+          type: array
+          items:
+            type: string
+        narrativePatterns:
+          type: array
+          description: Musixmatch narrative patterns (structural/storytelling devices)
+          items:
+            type: string
+        keywords:
+          type: array
+          description: Musixmatch keywords extracted from the lyrics
+          items:
+            type: string
+        emotionalSignals:
+          type: array
+          description: Cyanite emotional signals derived from the track
+          items:
+            type: string
+        audienceSignals:
+          type: array
+          description: Songstats audience signals (listener behaviour and market signals)
+          items:
+            type: string
+        moodMap:
+          type: ["string", "null"]
+        energyProfile:
+          type: ["string", "null"]
+
+    ProvenanceSources:
+      type: object
+      description: The exact partner signals that fed a single recommendation. Musixmatch is the primary intelligence source.
+      required: [musixmatchThemes, musixmatchNarrativePatterns, musixmatchKeywords, cyaniteEmotionalSignals, songstatsAudienceSignals]
+      properties:
+        musixmatchThemes:
+          type: array
+          items:
+            type: string
+        musixmatchNarrativePatterns:
+          type: array
+          items:
+            type: string
+        musixmatchKeywords:
+          type: array
+          items:
+            type: string
+        cyaniteEmotionalSignals:
+          type: array
+          items:
+            type: string
+        songstatsAudienceSignals:
+          type: array
+          items:
+            type: string
+
+    InsightProvenance:
+      type: object
+      description: Traceability for a single recommendation - why it was generated.
+      required: [sources, intelligenceLayer, confidence, evidence]
+      properties:
+        sources:
+          $ref: "#/components/schemas/ProvenanceSources"
+        intelligenceLayer:
+          type: string
+          description: Explanation of how the source data contributed to this result.
+        confidence:
+          type: string
+          enum: [Low, Medium, High]
+        evidence:
+          type: array
+          description: The exact themes, emotions or audience signals used to generate this recommendation.
+          items:
+            type: string
+
+    MarketOpportunity:
+      type: object
+      required: [country, city, culturalResonanceScore, opportunityScore, narrativeMatch, suggestedContentAngles, suggestedCollaborations, provenance]
+      properties:
+        provenance:
+          $ref: "#/components/schemas/InsightProvenance"
+        country:
+          type: string
+        city:
+          type: ["string", "null"]
+        countryCode:
+          type: string
+        culturalResonanceScore:
+          type: number
+        opportunityScore:
+          type: number
+        narrativeMatch:
+          type: string
+        suggestedContentAngles:
+          type: array
+          items:
+            type: string
+        suggestedCollaborations:
+          type: array
+          items:
+            type: string
+        isEmerging:
+          type: boolean
+
+    AtlasResult:
+      type: object
+      required: [analysisId, topMarkets, emergingMarkets, globalReachScore]
+      properties:
+        analysisId:
+          type: integer
+        topMarkets:
+          type: array
+          items:
+            $ref: "#/components/schemas/MarketOpportunity"
+        emergingMarkets:
+          type: array
+          items:
+            $ref: "#/components/schemas/MarketOpportunity"
+        globalReachScore:
+          type: number
+        culturalNarrative:
+          type: ["string", "null"]
+
+    Collaborator:
+      type: object
+      required: [name, type, compatibilityScore, sharedThemes, reason, mode, provenance]
+      properties:
+        provenance:
+          $ref: "#/components/schemas/InsightProvenance"
+        name:
+          type: string
+        type:
+          type: string
+          enum: [artist, producer, songwriter, vocalist, creative_director, manager, label, brand, creator, curator, community]
+        role:
+          type: ["string", "null"]
+          description: Specific role/descriptor (e.g. "Alt-R&B Producer", "Late-night R&B Vocalist")
+        location:
+          type: ["string", "null"]
+          description: City/region/scene the collaborator operates in
+        careerStage:
+          type: ["string", "null"]
+          enum: [Emerging, Mid-level, Established, null]
+          description: Career stage of the collaborator
+        geographyScope:
+          type: ["string", "null"]
+          enum: [Local, International, null]
+          description: Geography relative to the artist's primary market — Local (same primary market/scene) or International
+        outreachAngle:
+          type: ["string", "null"]
+          description: Suggested first outreach angle to start the collaboration
+        compatibilityScore:
+          type: number
+        expansionScore:
+          type: ["number", "null"]
+        sharedThemes:
+          type: array
+          items:
+            type: string
+        sharedValues:
+          type: array
+          items:
+            type: string
+        reason:
+          type: string
+        audienceCrossoverPotential:
+          type: ["string", "null"]
+        mode:
+          type: string
+          enum: [harmony, expansion]
+
+    AlignedResult:
+      type: object
+      required: [analysisId, harmonyMatches, expansionMatches]
+      properties:
+        analysisId:
+          type: integer
+        harmonyMatches:
+          type: array
+          items:
+            $ref: "#/components/schemas/Collaborator"
+        expansionMatches:
+          type: array
+          items:
+            $ref: "#/components/schemas/Collaborator"
+        collaborationNarrative:
+          type: ["string", "null"]
+
+    FanArchetype:
+      type: object
+      required: [name, superfanScore, loyaltyPotential, emotionalTriggers, coreMotivations, preferredContent, communityBehaviours, conversionOpportunities, provenance]
+      properties:
+        provenance:
+          $ref: "#/components/schemas/InsightProvenance"
+        name:
+          type: string
+          enum: [Dreamers, Fighters, Rebels, Healers, Explorers, Visionaries]
+        superfanScore:
+          type: number
+        loyaltyPotential:
+          type: number
+        emotionalTriggers:
+          type: array
+          items:
+            type: string
+        coreMotivations:
+          type: array
+          items:
+            type: string
+        preferredContent:
+          type: array
+          items:
+            type: string
+        communityBehaviours:
+          type: array
+          items:
+            type: string
+        conversionOpportunities:
+          type: array
+          items:
+            type: string
+
+    SupernovaResult:
+      type: object
+      required: [analysisId, fanArchetypes, contentStrategy, communityStrategy, ambassadorOpportunities, overallSuperfanPotential]
+      properties:
+        analysisId:
+          type: integer
+        superfanStrategy:
+          type: string
+          description: Plain-language paragraph explaining the artist's main fan opportunity
+        nextBestAction:
+          type: string
+          description: The single clearest first action the artist should take
+        fanArchetypes:
+          type: array
+          items:
+            $ref: "#/components/schemas/FanArchetype"
+        contentStrategy:
+          type: array
+          items:
+            type: string
+        communityStrategy:
+          type: array
+          items:
+            type: string
+        ambassadorOpportunities:
+          type: array
+          items:
+            type: string
+        overallSuperfanPotential:
+          type: number
+        fanActivationCampaigns:
+          type: array
+          items:
+            type: string
+        strategySummary:
+          type: object
+          properties:
+            headline:
+              type: string
+            description:
+              type: string
+        superfanGrowthPlan:
+          type: array
+          items:
+            $ref: "#/components/schemas/SuperfanGrowthStep"
+        superfanDevelopmentFramework:
+          type: array
+          items:
+            $ref: "#/components/schemas/SuperfanDevelopmentStage"
+
+    SuperfanGrowthStep:
+      type: object
+      required: [step, goal, whyItMatters, actions]
+      properties:
+        step:
+          type: string
+        goal:
+          type: string
+        whyItMatters:
+          type: string
+        actions:
+          type: array
+          items:
+            type: string
+
+    SuperfanDevelopmentStage:
+      type: object
+      required: [stage, name, timeframe, goal, metrics, actions]
+      properties:
+        stage:
+          type: integer
+        name:
+          type: string
+        timeframe:
+          type: string
+        goal:
+          type: string
+        metrics:
+          type: array
+          items:
+            type: string
+        actions:
+          type: array
+          items:
+            type: string
+
+    StrategyResult:
+      type: object
+      required: [analysisId, executiveSummary, topPriorities, actionableSteps]
+      properties:
+        analysisId:
+          type: integer
+        executiveSummary:
+          type: string
+        topPriorities:
+          type: array
+          items:
+            type: string
+        actionableSteps:
+          type: array
+          items:
+            type: string
+        nexusAIMessage:
+          type: ["string", "null"]
+
+    StrategyVoiceFallback:
+      type: object
+      required: [error, fallback]
+      properties:
+        error:
+          type: string
+        fallback:
+          type: string
+          enum: [written]
+
+    AnalysisFull:
+      type: object
+      required: [id, artistName, trackTitle, status, createdAt]
+      properties:
+        id:
+          type: integer
+        artistName:
+          type: string
+        trackTitle:
+          type: string
+        status:
+          type: string
+          enum: [pending, processing, complete, failed]
+        lyricsSource:
+          type: ["string", "null"]
+        musixmatchTrackId:
+          type: ["string", "null"]
+        songstatsSource:
+          type: ["string", "null"]
+        songstatsData:
+          oneOf:
+            - $ref: "#/components/schemas/SongstatsData"
+            - type: "null"
+        cyaniteSource:
+          type: ["string", "null"]
+        cyaniteData:
+          oneOf:
+            - $ref: "#/components/schemas/CyaniteData"
+            - type: "null"
+        lyrics:
+          type: ["string", "null"]
+        lyricalProfile:
+          $ref: "#/components/schemas/LyricalProfile"
+        atlas:
+          $ref: "#/components/schemas/AtlasResult"
+        aligned:
+          $ref: "#/components/schemas/AlignedResult"
+        supernova:
+          $ref: "#/components/schemas/SupernovaResult"
+        strategy:
+          $ref: "#/components/schemas/StrategyResult"
+        createdAt:
+          type: string
+
+    SongstatsCountry:
+      type: object
+      required: [countryCode, listeners]
+      properties:
+        countryCode:
+          type: string
+        listeners:
+          type: number
+
+    SongstatsCity:
+      type: object
+      required: [city, countryCode, currentListeners, peakListeners]
+      properties:
+        city:
+          type: string
+        countryCode:
+          type: string
+        currentListeners:
+          type: number
+        peakListeners:
+          type: ["number", "null"]
+
+    SongstatsData:
+      type: object
+      required: [artistName, homeCountry, monthlyListeners, followers, totalStreams, playlistReach, playlists, chartedCountries, topCountries, topCities, signals]
+      properties:
+        artistName:
+          type: string
+        homeCountry:
+          type: ["string", "null"]
+        monthlyListeners:
+          type: ["number", "null"]
+        followers:
+          type: ["number", "null"]
+        totalStreams:
+          type: ["number", "null"]
+        playlistReach:
+          type: ["number", "null"]
+        playlists:
+          type: ["number", "null"]
+        chartedCountries:
+          type: ["number", "null"]
+        topCountries:
+          type: array
+          items:
+            $ref: "#/components/schemas/SongstatsCountry"
+        topCities:
+          type: array
+          items:
+            $ref: "#/components/schemas/SongstatsCity"
+        signals:
+          type: array
+          items:
+            type: string
+
+    CyaniteData:
+      type: object
+      required: [spotifyTrackId, mood, instruments, signals]
+      properties:
+        spotifyTrackId:
+          type: string
+        mood:
+          type: object
+          additionalProperties:
+            type: number
+        instruments:
+          type: object
+          additionalProperties:
+            type: boolean
+        musicalEraTag:
+          type: ["string", "null"]
+        bpmRangeAdjusted:
+          type: ["number", "null"]
+        key:
+          type: ["string", "null"]
+        signals:
+          type: array
+          items:
+            type: string
+          description: Plain-English citeable signal strings derived from the Cyanite analysis
+
+    AnalysesStats:
+      type: object
+      required: [totalAnalyses, completedAnalyses, topThemes, topMarkets]
+      properties:
+        totalAnalyses:
+          type: integer
+        completedAnalyses:
+          type: integer
+        topThemes:
+          type: array
+          items:
+            type: string
+        topMarkets:
+          type: array
+          items:
+            type: string
+
+    IntegrationStatus:
+      type: object
+      required: [id, name, role, primary, implemented, keyConfigured, status, mode, envVar, description]
+      properties:
+        id:
+          type: string
+          description: Stable identifier (e.g. musixmatch, cyanite)
+        name:
+          type: string
+        role:
+          type: string
+          description: What this partner contributes to the intelligence engine
+        primary:
+          type: boolean
+          description: True for Musixmatch, the primary intelligence layer
+        implemented:
+          type: boolean
+          description: Whether a live integration is actually wired up in the backend
+        keyConfigured:
+          type: boolean
+          description: Whether the API key environment variable is present
+        status:
+          type: string
+          enum: [connected, connected_no_data, plan_unavailable, missing_key, not_connected, demo, request_failed]
+        mode:
+          type: string
+          enum: [live, demo]
+        envVar:
+          type: string
+        description:
+          type: string
+        lastSuccessAt:
+          type: string
+          nullable: true
+          description: ISO timestamp of the most recent successful live call, if any
+        lastError:
+          type: string
+          nullable: true
+          description: Human-readable description of the most recent live-call failure, if any
+
+    IntegrationsResponse:
+      type: object
+      required: [integrations, demoMode, primarySource]
+      properties:
+        integrations:
+          type: array
+          items:
+            $ref: "#/components/schemas/IntegrationStatus"
+        demoMode:
+          type: boolean
+          description: True when the primary source (Musixmatch) is not connected live
+        primarySource:
+          type: string
+          description: Always musixmatch — the foundational intelligence layer
+
+    TestConnectionResult:
+      type: object
+      required: [id, ok, status, message, testedAt]
+      properties:
+        id:
+          type: string
+        ok:
+          type: boolean
+          description: True only when a live call to the partner API succeeded
+        status:
+          type: string
+          enum: [connected, connected_no_data, plan_unavailable, missing_key, not_connected, not_implemented, request_failed]
+        message:
+          type: string
+          description: Human-readable result of the connection test
+        testedAt:
+          type: string
+          description: ISO timestamp of when the test ran

@@ -1,0 +1,68 @@
+Improve the "Initiate Analysis" section so it becomes the most visually prominent action on the Nexus homepage.
+GOAL
+When a user lands on the homepage, it should be immediately obvious that this is where they start using Nexus.
+CHANGES
+Upgrade the heading
+Replace:
+"Initiate Analysis"
+with:
+"Launch Nexus Analysis"
+Replace the current subtitle with:
+"Analyze any released song and instantly generate market opportunities, collaborator matches, and superfan growth strategies."
+Make the title noticeably larger and bolder than it is now.
+Improve contrast and readability.
+Increase visual hierarchy
+Without changing the layout:
+Make the entire card feel more important than surrounding cards.
+Add a slightly stronger purple/magenta glow around the card.
+Make the top border glow brighter than other homepage cards.
+Keep the existing COSMIC design language.
+Improve spacing
+Increase internal padding.
+Add more space between:
+heading and subtitle
+subtitle and form fields
+form fields and button
+The section should feel less compressed.
+Improve the CTA button
+Keep existing functionality.
+Improve appearance only:
+Slightly taller button
+Slightly larger button text
+Slightly stronger glow
+Keep existing colors
+Do NOT change button behavior.
+Add subtle cosmic atmosphere
+Add a very subtle background accent inside the card only:
+faint stars
+faint constellation lines
+faint orbital curves
+Opacity must remain below 5%.
+The effect should add atmosphere without competing with the form.
+DO NOT CHANGE
+Homepage layout
+Analysis logic
+APIs
+Form fields
+Featured Analyses section
+Statistics section
+Partner section
+Existing functionality
+CONSTRAINTS
+No new dependencies
+No new libraries
+No heavy animations
+No videos
+CSS/SVG only
+Keep implementation lightweight and credit-efficient
+CREDIT OPTIMIZATION
+
+- Modify the existing component only.
+- Do not create new components.
+- Prefer CSS styling changes over structural changes.
+- Reuse existing COSMIC visual patterns already present in Nexus.
+- Avoid introducing new SVG systems or decorative assets.
+
+The result should feel like the primary launch point of Nexus while remaining fully consistent with the existing COSMIC visual identity.
+
+

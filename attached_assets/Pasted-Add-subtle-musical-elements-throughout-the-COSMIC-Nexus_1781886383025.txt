@@ -1,0 +1,93 @@
+Add subtle musical elements throughout the COSMIC Nexus site.
+
+IMPORTANT:
+Keep this as a lightweight frontend design pass only to limit credits.
+
+DO NOT TOUCH:
+- APIs
+- backend logic
+- analysis engine
+- Musixmatch
+- Songstats
+- ElevenLabs
+- Cyanite
+- Atlas logic
+- Aligned logic
+- Supernova logic
+- report generation
+- routing
+- database
+- authentication
+
+GOAL:
+Make the full Nexus experience feel more clearly like a music-tech platform, not only a cosmic dashboard.
+
+Add subtle, premium musical elements across:
+- Homepage
+- Atlas
+- Aligned
+- Supernova
+- Executive Briefing / audio briefing areas
+- Cards and section headers where appropriate
+
+DESIGN DIRECTION:
+Use musical elements that feel elegant and futuristic:
+- faint waveforms
+- subtle audio signal lines
+- minimal music note particles
+- frequency bars
+- sound wave arcs
+- thin staff-line inspired curves
+- small rhythm/pulse accents
+
+Keep them integrated with the existing cosmic/universe design.
+
+STYLE RULES:
+- Subtle only
+- No clutter
+- No cartoon music notes
+- No cheesy icons
+- No big instruments
+- No loud graphics
+- Keep opacity low, around 3%-8%
+- Use existing COSMIC colors: purple, magenta, blue, soft white
+
+WHERE TO ADD THEM:
+1. Homepage hero:
+Add faint waveform/audio signal lines in the background.
+
+2. Initiate Analysis card:
+Add subtle music signal accents around the form and Launch button.
+
+3. Atlas:
+Add faint global soundwave or signal-line motifs around the map and market cards.
+
+4. Aligned:
+Add subtle connection lines that feel like rhythm/audio links between collaborators.
+
+5. Supernova:
+Add subtle pulse/waveform accents around fan archetypes and audio briefing sections.
+
+6. Audio buttons:
+Add a small waveform/pulse cue to ElevenLabs-powered buttons:
+- Executive Briefing
+- Market Briefing
+
+IMPLEMENTATION REQUIREMENTS:
+- Reuse existing visual patterns if possible.
+- Prefer CSS pseudo-elements, gradients, lightweight SVG, or existing icons.
+- Do not add new libraries.
+- Do not add heavy animation.
+- Do not add video.
+- Do not add large image assets.
+- Do not create complex new components.
+- Keep performance unchanged.
+
+CREDIT OPTIMIZATION:
+- Modify existing components only where possible.
+- Prefer CSS additions over structural changes.
+- Reuse existing COSMIC styling classes.
+- Keep the implementation small and focused.
+
+SUCCESS CRITERIA:
+The site should feel more musical, premium, and immersive while still staying clean, readable, and professional.

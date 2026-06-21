@@ -1,0 +1,182 @@
+Improve the current COSMIC Nexus MVP with the following changes.
+
+1. API INTEGRATION READINESS
+
+The app currently generates results without asking for API credentials or showing whether live APIs are connected. Add a dedicated API configuration layer.
+
+Create an "API Status / Integrations" panel in the dashboard or settings area.
+
+Include status cards for:
+
+* Musixmatch
+* Cyanite
+* Songstats
+* ElevenLabs
+* LALAL.AI
+
+Each card should show:
+
+* Connected
+* Not connected
+* Using demo data
+* Missing API key
+
+Create environment variable placeholders for:
+
+* MUSIXMATCH_API_KEY
+* CYANITE_API_KEY
+* SONGSTATS_API_KEY
+* ELEVENLABS_API_KEY
+* LALAL_API_KEY
+
+If an API key is missing, the app should not break. It should clearly switch to demo mode and display:
+
+"Demo data is being used because live API credentials are not connected yet."
+
+Make this visible but subtle.
+
+Musixmatch must remain the primary intelligence layer. Clearly show when results are based on Musixmatch live data versus demo lyrical intelligence.
+
+Add a small "Data Source" label to every result:
+
+* Live Musixmatch Data
+* Demo Musixmatch Data
+* Live Partner Signal
+* Demo Partner Signal
+
+Do not fake live API usage.
+
+2. FIX EXPANDED RESULT LAYOUT
+
+Currently, when users click to expand "Intelligence Traceability", the expanded answer does not fit inside the card column.
+
+Fix this across Atlas, Aligned, and Supernova.
+
+Requirements:
+
+* Expanded traceability content must stay inside the card boundaries.
+* Long text must wrap properly.
+* No horizontal overflow.
+* No text escaping outside cards.
+* Cards should either expand vertically or open the detailed explanation in a modal / drawer.
+* Prefer a clean modal or side drawer for detailed traceability if the text is long.
+* Add max-width handling, word wrapping, and responsive spacing.
+* Keep the layout beautiful on desktop and usable on smaller screens.
+
+For traceability details, structure the expanded content as:
+
+Primary Source: Musixmatch
+
+* Themes
+* Keywords
+* Narrative Signals
+
+Secondary Signals:
+
+* Cyanite emotional profile
+* Songstats audience indicators
+* LALAL production signals where applicable
+
+Reasoning:
+
+* Short explanation of how these signals led to the recommendation
+
+Confidence:
+
+* Low / Medium / High
+
+Keep this readable and not too text-heavy.
+
+3. IMPROVE COSMIC ALIGNED RECOMMENDATIONS
+
+COSMIC Aligned currently recommends mostly famous established artists. This makes the product feel unrealistic and less useful for independent artists.
+
+Update COSMIC Aligned so it recommends a realistic mix of collaborator types:
+
+* Emerging artists
+* Independent producers
+* Songwriters
+* Vocalists
+* Creative directors
+* Managers
+* Small labels
+* Content creators
+* Local scene connectors
+* Brands or communities where relevant
+
+Do not only recommend famous names like Drake, Travis Scott, Billie Eilish, SZA, or Lana Del Rey.
+
+For demo mode, create fictional but realistic emerging collaborators instead of relying only on famous artists.
+
+Examples:
+
+* A Berlin alt-R&B producer
+* A Toronto late-night R&B vocalist
+* A London visual director
+* An Amsterdam indie-pop songwriter
+* A Lagos Afrofusion producer
+* A Tokyo playlist curator
+* A Paris fashion-film director
+* A Mexico City music community organizer
+
+Each collaborator card should include:
+
+* Name
+* Role
+* Location
+* Career stage: Emerging / Mid-level / Established
+* Match type: Harmony or Expansion
+* Match score
+* Why this match makes sense
+* Shared narrative or emotional signals
+* Audience expansion potential
+* Suggested first outreach angle
+
+Add filters for:
+
+* Emerging only
+* Producers
+* Artists
+* Songwriters
+* Creative partners
+* Managers / industry
+* Local collaborators
+* International collaborators
+* Harmony Mode
+* Expansion Mode
+
+Important: Expansion Mode should not mean "less relevant." It should mean strategically different but growth-positive.
+
+Add short explanatory text:
+
+"Harmony Mode finds collaborators who naturally fit your existing sound, story, and audience."
+
+"Expansion Mode finds collaborators who are different enough to unlock new audiences, new scenes, or new creative directions."
+
+4. KEEP THE CURRENT DESIGN STYLE
+
+Do not redesign the entire app.
+
+Keep:
+
+* COSMIC Nexus branding
+* Dark cosmic interface
+* Purple, magenta, blue accents
+* Futuristic typography
+* Glassmorphism cards
+* Musixmatch powered badge
+
+Only improve structure, credibility, and usability.
+
+5. MUSICATHON PRIORITY
+
+The result should feel more credible for judges.
+
+The app should clearly show:
+
+* What data source powered each insight
+* Whether the app is using live APIs or demo data
+* Why each recommendation was generated
+* How Musixmatch lyrical intelligence is the foundation of the platform
+
+Do not claim live partner API usage unless API keys are actually configured.

@@ -1,0 +1,127 @@
+Improve COSMIC Atlas readability and visual clarity only.
+
+Keep this lightweight and frontend-only to limit credits.
+
+DO NOT TOUCH:
+- APIs
+- backend logic
+- Musixmatch
+- Songstats
+- ElevenLabs
+- Cyanite
+- analysis engine
+- report generation
+- routing
+- other modules
+- global app architecture
+
+ONLY modify the COSMIC Atlas page styling and Atlas market card layout.
+
+CURRENT ISSUES:
+- Atlas feels too dark.
+- Country cards are hard to read.
+- Text is too small and compressed.
+- Too much information is squeezed into small cards.
+- The map section and market section need stronger contrast.
+
+GOAL:
+Make Atlas feel more premium, readable, visual, and spacious without changing functionality.
+
+1. LIGHTEN ATLAS CARD SURFACES
+
+Increase contrast on Atlas cards only.
+
+Make market cards slightly lighter than the page background.
+
+Use:
+- subtle dark violet/navy glass background
+- stronger border glow
+- soft inner gradient
+- slightly brighter text
+
+Do NOT make the UI bright.
+Keep the COSMIC dark theme, but improve readability.
+
+2. IMPROVE TEXT READABILITY
+
+For all Atlas market cards:
+
+- Increase body text size slightly.
+- Increase line-height.
+- Increase spacing between sections.
+- Use stronger contrast for secondary text.
+- Avoid tiny text.
+- Avoid low-opacity grey text for important information.
+
+Country name, city, score, and opportunity should be immediately readable.
+
+3. SIMPLIFY COLLAPSED MARKET CARDS
+
+Collapsed market cards should show only:
+
+- Country
+- City
+- Score
+- Opportunity bar
+- 1 short reason sentence, max 120 characters
+- 2 to 3 chips maximum
+- View Market Plan button
+
+Hide all deeper explanation until the user clicks View Market Plan.
+
+4. EXPANDED MARKET PLAN
+
+When View Market Plan is opened, show the deeper information in a clean expanded panel or drawer with:
+
+- Why this market fits
+- Content ideas
+- Local collaboration ideas
+- Data sources
+- Intelligence traceability
+
+Use bullets and chips, not long paragraphs.
+
+5. IMPROVE MAP READABILITY
+
+Make the map container slightly brighter and more dimensional.
+
+Add:
+- subtle border glow
+- soft background gradient
+- clearer highlighted country colors
+- slightly brighter country labels/chips below the map
+
+Do not replace the map.
+
+6. IMPROVE SECTION SPACING
+
+Add more vertical breathing room between:
+
+- Global Narrative Resonance
+- Market Signal Map
+- Intelligence Snapshot
+- Market Opportunities
+
+The page should feel premium, not compressed.
+
+7. PREVENT OVERFLOW
+
+Ensure:
+- no text escapes cards
+- no chips overflow
+- long text truncates or wraps cleanly
+- card heights remain balanced
+- mobile stays readable
+
+8. KEEP EXISTING COSMIC STYLE
+
+Keep:
+- dark cosmic theme
+- purple, magenta, blue accents
+- glassmorphism
+- score rings
+- live/demo labels
+- traceability system
+
+Final result:
+Atlas should feel like a premium market intelligence board, not a dark compressed report.

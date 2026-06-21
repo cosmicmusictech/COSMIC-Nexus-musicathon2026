@@ -1,0 +1,268 @@
+MINIMAL UPDATE ONLY.
+
+Do NOT rebuild the app.
+Do NOT refactor architecture.
+Do NOT change database structure.
+Do NOT change API integrations.
+Do NOT redesign unrelated pages.
+Reuse existing COSMIC styling, cards, colors and components as much as possible.
+
+Goal:
+Improve the COSMIC Nexus homepage explanation and make COSMIC Aligned collaborator results easier to scan.
+
+==================================================
+PART 1: HOMEPAGE SHORT VISUAL EXPLANATION
+==================================================
+
+Add a short visual explanation section to the Nexus homepage.
+
+Place it below the hero / intro area and before detailed tool sections.
+
+Section title:
+
+"How Nexus reads your growth potential"
+
+Subtitle:
+
+"Three intelligence layers help artists understand where to grow, who to grow with, and how to activate superfans."
+
+Create 3 compact visual cards:
+
+1. COSMIC Atlas
+
+Icon suggestion:
+Globe / map / location pin
+
+Short explanation:
+"Shows where your audience is growing across cities, countries and scenes."
+
+Visual cue:
+Mini world map, glowing location dots, or simple orbit line.
+
+CTA label:
+"Where to grow"
+
+--------------------------------------------------
+
+2. COSMIC Aligned
+
+Icon suggestion:
+Connection / orbit / people / link
+
+Short explanation:
+"Finds collaborators who either fit your world or expand it."
+
+Show two small pill labels inside the card:
+
+Harmony Mode:
+"Natural fit"
+
+Expansion Mode:
+"Growth fit"
+
+CTA label:
+"Who to grow with"
+
+--------------------------------------------------
+
+3. COSMIC Supernova
+
+Icon suggestion:
+Star / flame / fan cluster
+
+Short explanation:
+"Turns fan signals into practical actions that grow superfans."
+
+Visual cue:
+Small 3-step mini path:
+Listeners → Community → Superfans
+
+CTA label:
+"How to activate fans"
+
+==================================================
+HOMEPAGE DESIGN RULES
+==================================================
+
+Keep it SHORT.
+
+Each card should contain:
+- Tool name
+- One sentence explanation
+- One small visual cue
+- One CTA label
+
+Maximum text per card:
+35 words.
+
+Use existing COSMIC glassmorphism style.
+Use subtle purple, blue and pink accents.
+Do not add heavy animations.
+Do not add large images.
+Do not use new external assets.
+Use existing icons or lightweight inline icons only.
+
+The section should help users understand Nexus in 10 seconds.
+
+==================================================
+PART 2: COSMIC ALIGNED RESULT CARD REDESIGN
+==================================================
+
+Current Aligned collaborator cards are too dense.
+
+Replace the current large collaborator cards in both Harmony Mode and Expansion Mode with an expandable list layout.
+
+Do NOT remove Intelligence Traceability.
+Do NOT remove match logic.
+Do NOT remove existing data.
+
+Only change how results are displayed.
+
+==================================================
+ALIGNED LIST VIEW
+==================================================
+
+Each suggested collaborator should appear as one compact list row.
+
+Collapsed row must show:
+
+- Collaborator name
+- Occupation / role
+  Examples: Artist, Producer, Songwriter, Manager, Brand, Label, Creator
+- Location
+- Match score
+- Genres
+
+Suggested layout:
+
+[Name]                    [Score]
+Role • Location           Genre 1 • Genre 2 • Genre 3
+[Expand button / chevron]
+
+Keep the mode color:
+- Harmony Mode = blue accent
+- Expansion Mode = pink accent
+
+==================================================
+EXPANDED ROW CONTENT
+==================================================
+
+When clicked, expand the row.
+
+Expanded content should show:
+
+1. Why This Match Makes Sense
+
+Maximum 2 short sentences.
+
+Harmony Mode should answer:
+"Why do they naturally fit this artist?"
+
+Expansion Mode should answer:
+"How can they help this artist grow?"
+
+2. Best Collaboration Idea
+
+Maximum 1 sentence.
+
+Examples:
+- "Release a joint acoustic version."
+- "Create a remix for a new market."
+- "Co-host a short-form content series."
+- "Trade playlist and community exposure."
+
+3. Audience / Growth Opportunity
+
+Maximum 1 sentence.
+
+4. Intelligence Traceability
+
+Keep the existing Intelligence Traceability section inside the expanded row.
+
+It should be collapsed by default if possible.
+
+Label:
+"Intelligence Traceability"
+
+When opened, show the existing traceability details/data sources exactly as currently available, but do not expose raw JSON.
+
+==================================================
+IMPORTANT COPY RULES FOR ALIGNED
+==================================================
+
+Use plain English.
+
+Never display:
+
+- raw JSON
+- provenance
+- evidence object
+- confidence object
+- internal analysis fields
+- debug fields
+
+Avoid phrases like:
+
+- proof anchored in
+- strategic alignment vision
+- chorus-as-mantra
+- narrative closure
+- mortality stakes
+- abandonment sensitivity
+- mythology framing
+
+Use artist-friendly language only.
+
+==================================================
+PART 3: ALIGNED MODE EXPLANATION
+==================================================
+
+At the top of the Aligned page, directly under the Harmony / Expansion toggle, show the active mode explanation.
+
+Harmony Mode:
+"Find collaborators who naturally fit your sound, audience and story."
+
+Expansion Mode:
+"Find collaborators who can help you reach new audiences, markets and creative directions."
+
+Keep it short and visually subtle.
+
+Remove duplicate mode explanation banners lower on the page if they still exist.
+
+==================================================
+PART 4: CREDIT-SAVING IMPLEMENTATION RULES
+==================================================
+
+Implement with the smallest possible changes.
+
+Reuse existing:
+- page structure
+- data fetching
+- result data
+- card styling
+- icons
+- colors
+- typography
+- traceability component
+
+Do not create new API calls.
+Do not add new packages.
+Do not modify backend unless absolutely necessary.
+Do not change prompts unless needed for display labels.
+Do not touch Supernova or Atlas detail pages.
+Do not touch authentication, routing, storage or deployment settings.
+
+Focus only on:
+1. Homepage explanation section
+2. Aligned collaborator result rendering
+3. Aligned active mode explanation placement
+
+After implementation, verify:
+- Homepage still loads
+- Aligned Harmony results render as expandable list rows
+- Aligned Expansion results render as expandable list rows
+- Intelligence Traceability is still available
+- No raw JSON is visible to users
+- Mobile layout does not overflow
+
+

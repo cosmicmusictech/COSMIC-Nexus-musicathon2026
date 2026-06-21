@@ -1,0 +1,115 @@
+Improve the vertical spacing and visual hierarchy of the COSMIC Nexus homepage.
+
+GOAL
+
+Create more breathing room between sections so the page feels premium, easier to scan, and less overwhelming for judges.
+
+CURRENT ISSUE
+
+The sections are stacked too closely together:
+
+- Hero
+- How Nexus Reads Your Growth Potential
+- Initiate Analysis
+- What Nexus Has Analyzed
+- Partners
+
+Everything feels visually compressed.
+
+REQUIRED CHANGES
+
+1. Increase section spacing globally
+
+Add consistent vertical spacing between major sections.
+
+Desktop:
+- 80px to 120px between major sections
+
+Tablet:
+- 64px to 80px
+
+Mobile:
+- 48px to 64px
+
+Use a consistent spacing system across the homepage.
+
+2. Create stronger separation after Hero
+
+Add significantly more space below:
+
+"Map Your Musical Universe"
+
+and above:
+
+"How Nexus Reads Your Growth Potential"
+
+The Hero should feel like its own destination.
+
+3. Create stronger separation before Initiate Analysis
+
+Add additional space above the Initiate Analysis section.
+
+This is the primary CTA and should feel important.
+
+4. Create stronger separation above What Nexus Has Analyzed
+
+Currently it feels attached to the analysis form.
+
+Give it enough breathing room so it feels like its own proof/traction section.
+
+5. Create stronger separation above Partners
+
+The Partners section currently feels glued to the metrics section.
+
+Add generous spacing above Partners.
+
+6. Add subtle section dividers
+
+Without introducing visual clutter:
+
+- subtle starfield fade
+OR
+- very soft cosmic glow separator
+OR
+- thin gradient line
+
+between major homepage sections.
+
+Keep this elegant and minimal.
+
+7. Improve readability width
+
+Limit content width where needed.
+
+Avoid large blocks of content stretching across the page.
+
+Target:
+max-width: 1200px-1400px
+
+centered layout.
+
+8. Preserve existing design
+
+DO NOT CHANGE:
+
+- Hero artwork
+- Atlas card
+- Aligned card
+- Supernova card
+- Featured Analyses
+- Metrics section
+- Partner logos
+- Existing functionality
+- Existing APIs
+
+Only improve spacing, layout rhythm, and section separation.
+
+PERFORMANCE REQUIREMENTS
+
+- No new libraries
+- No new dependencies
+- No API changes
+- No heavy animations
+- CSS/layout only
+
+The result should feel more like a premium SaaS landing page and less like a dense dashboard.

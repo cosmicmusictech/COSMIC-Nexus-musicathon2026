@@ -1,0 +1,117 @@
+Fix only the Cyanite and LALAL.AI integration issues in COSMIC Nexus. Keep this as a focused, low-credit debugging task.
+
+Do NOT:
+- Redesign the UI
+- Touch Musixmatch
+- Touch Songstats
+- Touch ElevenLabs
+- Rebuild the analysis engine
+- Change existing page structure
+- Remove demo mode
+
+Current status:
+- Musixmatch works
+- Songstats works
+- ElevenLabs works
+- Cyanite shows: HTTP 400 Bad Request
+- LALAL.AI still shows: Using Demo Data
+
+Goal:
+Diagnose and fix Cyanite and LALAL.AI connection logic only.
+
+1. CYANITE DEBUGGING
+
+Cyanite currently returns HTTP 400 Bad Request.
+
+Please inspect the Cyanite integration and verify:
+
+- Is the request endpoint correct?
+- Is the authentication format correct?
+- Is the API key being sent in the correct header or parameter?
+- Does Cyanite require an uploaded audio file instead of only artist/title/lyrics?
+- Is the request body missing required fields?
+- Is the content type correct?
+- Is the API plan compatible with the endpoint being called?
+
+Do not guess.
+
+If the current code does not have enough information to make a valid Cyanite request, stop and tell me exactly what is needed:
+- required endpoint
+- required request format
+- required headers
+- required audio upload format
+- required plan details
+
+If Cyanite requires full audio upload and this is too large for the current MVP, keep Cyanite in demo mode and update the status to:
+
+“Cyanite requires audio upload configuration. Demo emotion signal active.”
+
+Do not show “Request Failed” if the issue is simply that audio upload is not configured yet.
+
+2. LALAL.AI DEBUGGING
+
+LALAL.AI currently still shows “Using Demo Data.”
+
+Please inspect whether the LALAL.AI integration is actually implemented.
+
+Check:
+
+- Does the app read LALAL_API_KEY from environment variables?
+- Is there a LALAL.AI service file?
+- Is there a real Test Connection request?
+- Is the endpoint correct?
+- Is the authentication format correct?
+- Does LALAL.AI require an uploaded audio file before it can return useful data?
+
+If LALAL.AI requires audio upload and stem processing, do not build full stem separation yet unless it is very simple.
+
+For now, prioritize a basic connection test only.
+
+If connection test succeeds, show:
+“Connected - Live API available”
+
+If full stem analysis is not implemented yet, show:
+“Connected - Stem analysis not enabled yet”
+
+If no key exists, show:
+“Missing key”
+
+If API format is unclear, stop and ask me exactly what documentation or credential is needed.
+
+3. UI STATUS LABELS
+
+Update the API Status modal so Cyanite and LALAL.AI use more precise statuses:
+
+For Cyanite:
+- Connected - Live data
+- Missing key
+- Audio upload required
+- Request format needs configuration
+- Using Demo Emotion Signal
+
+For LALAL.AI:
+- Connected - Live API available
+- Missing key
+- Stem analysis not enabled yet
+- Audio upload required
+- Using Demo Production Signal
+
+Avoid scary error states unless there is a true unexpected failure.
+
+4. KEEP DEMO FALLBACK
+
+If Cyanite or LALAL.AI cannot be fully implemented quickly, keep them in demo mode and make the reason honest and clear.
+
+Do not block the app.
+
+Do not fake live data.
+
+5. FINAL OUTPUT
+
+After making changes, summarize:
+
+- What was wrong with Cyanite
+- Whether Cyanite is fixed or still in demo mode
+- What was missing for LALAL.AI
+- Whether LALAL.AI is connected, partially connected, or still demo-only
+- What credentials or docs I still need to provide, if any

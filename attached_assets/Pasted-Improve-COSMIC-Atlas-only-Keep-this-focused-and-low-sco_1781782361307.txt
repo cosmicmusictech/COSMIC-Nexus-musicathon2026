@@ -1,0 +1,104 @@
+Improve COSMIC Atlas only. Keep this focused and low-scope to save credits.
+
+DO NOT TOUCH:
+- APIs
+- Backend logic
+- Musixmatch
+- Songstats
+- ElevenLabs
+- Cyanite
+- Analysis engine
+- Report generation
+- Other modules
+- Global design system
+
+CURRENT ISSUE:
+Atlas still feels too text-heavy. The information is valuable, but too much is visible at once.
+
+GOAL:
+Make Atlas more visual and easier to scan without losing the information.
+
+1. TURN MARKET CARDS INTO VISUAL SNAPSHOTS
+
+For each market card, show only:
+
+- Country + city
+- Score ring or score badge
+- Opportunity bar
+- Market type badge: Top Market or Emerging Market
+- 1 short reason sentence max
+- 3 compact chips:
+  - Audience Fit
+  - Content Angle
+  - Local Collab
+- Button: View Market Plan
+
+Remove long visible explanations from the collapsed card.
+
+2. MOVE DETAILS INTO EXPANDED MARKET PLAN
+
+When “View Market Plan” is clicked, show the deeper information in an expanded section or drawer:
+
+- Why this market fits
+- Audience opportunity
+- Content angles
+- Suggested local collaborations
+- Data sources
+- Intelligence traceability
+
+The information should still exist, but not all be visible at once.
+
+3. ADD VISUAL COMPARISON
+
+Above the market lists, add a compact visual comparison row:
+
+- Best Market
+- Highest Growth Potential
+- Best Local Collab Opportunity
+- Strongest Superfan Potential
+
+Use small cards/badges, not paragraphs.
+
+4. IMPROVE TOP MARKETS / EMERGING MARKETS COLUMNS
+
+Keep Top Markets and Emerging Markets side by side.
+
+Make each column feel like a ranked board.
+
+Add:
+- Rank numbers
+- Compact score bars
+- Clear spacing
+- Less paragraph text
+
+5. MAP INTERACTION
+
+Keep the map.
+
+When a country or chip is clicked:
+- scroll to matching market card
+- briefly highlight it
+- optionally open its Market Plan
+
+6. TEXT RULES
+
+Collapsed card:
+maximum 1 sentence.
+
+Expanded plan:
+use bullets, chips, and short sections.
+
+No long paragraphs on the main Atlas view.
+
+7. KEEP STYLE
+
+Keep COSMIC styling:
+- dark cosmic UI
+- purple/blue/magenta accents
+- glassmorphism
+- score rings
+- live/demo labels
+- traceability system
+
+Final result:
+Atlas should feel like a strategic market map, not a written report.

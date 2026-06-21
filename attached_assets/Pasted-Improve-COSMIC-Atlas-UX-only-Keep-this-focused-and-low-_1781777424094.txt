@@ -1,0 +1,120 @@
+Improve COSMIC Atlas UX only. Keep this focused and low-scope to save credits.
+
+Do NOT:
+- Touch API integrations
+- Touch Musixmatch
+- Touch Songstats
+- Touch ElevenLabs
+- Touch Cyanite
+- Change backend logic
+- Redesign the whole app
+- Change global branding
+
+Goal:
+Make COSMIC Atlas easier to understand, more interactive, and less text-heavy.
+
+1. MAKE MAP COUNTRIES CLICKABLE
+
+Currently the map looks clickable, but clicking countries does nothing.
+
+Fix this.
+
+When a highlighted country on the map is clicked:
+
+Option A preferred:
+- Smooth scroll to the matching country section/card below
+- Highlight that country card for 2 seconds with a subtle glow
+
+Option B acceptable:
+- Open a detail drawer/modal for that country
+
+Also make the country chips below the map clickable and connect them to the same behavior.
+
+Add hover states:
+- Cursor pointer
+- Slight glow
+- Tooltip or label with country name and score
+
+2. CHANGE COUNTRY CARDS INTO A CLEAN LIST VIEW
+
+The current cards are too small and text-heavy.
+
+Replace the dense 3-column card grid with a more readable market list.
+
+Each country row/card should show:
+
+- Country
+- City
+- Score
+- Opportunity score
+- Top reason in 1 short sentence
+- 3 short chips:
+  - Best Audience
+  - Best Content Angle
+  - Best Local Collab
+- Button: “View Market Plan”
+
+When “View Market Plan” is clicked, expand the row or open a drawer with:
+
+- Why this market fits
+- Recommended content angles
+- Suggested local collaborators
+- Audience signals
+- Intelligence traceability
+
+This keeps the main Atlas page clean while preserving depth.
+
+3. REDUCE TEXT ON MAIN ATLAS VIEW
+
+Main view should be scannable in 5 seconds.
+
+Avoid long paragraphs inside cards.
+
+Move longer explanations into:
+- Expanded row
+- Drawer
+- Intelligence Traceability
+
+Main cards/rows should feel like strategic summaries, not reports.
+
+4. IMPROVE VISUAL HIERARCHY
+
+Make the Atlas flow clearer:
+
+A. Global Narrative Resonance
+B. World Map
+C. Top Market Opportunities
+D. Expanded Market Plan
+
+Add subtle section labels and spacing.
+
+5. KEEP COSMIC DESIGN
+
+Keep:
+- dark cosmic background
+- purple/magenta/blue accents
+- glassmorphism
+- map visualization
+- live/demo labels
+- traceability system
+
+Do not remove the map.
+
+Do not remove data-source labels.
+
+6. FIX OVERFLOW
+
+Make sure:
+- No text escapes cards
+- No tags overflow
+- Long collaborator names truncate or wrap cleanly
+- Expanded content fits inside drawers/cards
+- Mobile remains usable
+
+7. FINAL RESULT
+
+Atlas should feel like:
+
+“Click a market on the map → instantly understand why it matters → open a practical market plan.”
+
+Not like a wall of small text cards.

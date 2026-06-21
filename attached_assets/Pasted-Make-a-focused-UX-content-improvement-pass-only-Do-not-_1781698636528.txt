@@ -1,0 +1,138 @@
+Make a focused UX/content improvement pass only. Do not rebuild architecture, do not touch API integrations, and do not redesign the full app. Keep this low-scope to save credits.
+
+GOAL:
+The current COSMIC Nexus screens are too text-heavy and overwhelming. Make Supernova and Aligned more visual, easier to scan, and more practical for artists.
+
+Keep:
+- Current COSMIC Nexus branding
+- Current colors and fonts
+- Current live/demo API labels
+- Current traceability system
+- Current page structure
+- Current cards and routes
+
+Do not touch:
+- Musixmatch integration
+- Songstats integration
+- ElevenLabs integration
+- API status logic
+- Backend architecture
+
+1. REDUCE TEXT OVERLOAD GLOBALLY
+
+Across Supernova and Aligned:
+
+- Shorten all long paragraphs by 40-60%.
+- Replace paragraphs with bullet points, chips, icons, meters, and short labels.
+- Every card should be scannable in 5 seconds.
+- Keep detailed explanation only inside “Intelligence Traceability” or “View Details”.
+- Main cards should show only the most important information.
+
+Rule:
+Main card = quick decision.
+Expanded traceability = deeper explanation.
+
+2. FIX SUPERNOVA PRACTICALITY
+
+The Supernova recommendations still sound too abstract and confusing.
+
+Rewrite all Supernova strategy sections so they clearly answer:
+
+“What should the artist do this week?”
+
+Avoid phrases like:
+- fan-story playlists
+- reassurance threads
+- autonomy discussions
+- emotional architecture
+- narrative closure
+- thesis line
+- mythic reframing
+- community catharsis
+
+Use direct, simple artist language.
+
+Replace “Community Moves” with:
+
+“Fan Actions”
+
+Each action should be practical, for example:
+- Ask fans which lyric feels most personal to them.
+- Post a short behind-the-scenes video explaining the story behind the song.
+- Create a weekly listening moment around the song.
+- Invite fans to share memories connected to the track.
+- Give your most active fans early access to a demo, acoustic version, or visual.
+
+3. REWRITE SUPERFAN CONVERSION PLAN
+
+Make the Superfan Conversion Plan extremely clear.
+
+Use this structure:
+
+STEP 1: Start the conversation
+Ask fans what the song means to them and reply to the most thoughtful responses.
+
+STEP 2: Create a weekly ritual
+Post one recurring piece of content around the song every week, such as a lyric clip, story video, or live version.
+
+STEP 3: Reward the most engaged fans
+Give active fans early access, exclusive updates, reposts, or a small role in spreading the song.
+
+Each step should be short, human, and immediately actionable.
+
+4. MAKE SUPERNOVA MORE VISUAL
+
+Add or improve visual elements:
+
+- Fan Journey: Listener → Engaged Fan → Community Member → Ambassador → Superfan
+- Archetype cards should use:
+  - score bars
+  - loyalty meters
+  - simple icons
+  - 2 short bullets max per section
+- Add a “Next Best Action” card at the top of the Activation Playbook.
+
+The “Next Best Action” should contain one clear recommendation, for example:
+
+“Post a 30-second video today explaining the personal story behind the chorus.”
+
+5. MAKE ALIGNED LESS OVERWHELMING
+
+Aligned cards are still too text-heavy.
+
+For each collaborator card, show:
+
+- Name
+- Role
+- Location
+- Match Score
+- Match Type
+- 3 visual chips:
+  - Creative Fit
+  - Audience Growth
+  - First Outreach
+- One short “Why this match works” sentence
+- One short “First move” action
+
+Move longer explanations into Intelligence Traceability.
+
+6. MAKE ALIGNED MORE VISUAL
+
+Add simple visual indicators:
+
+- Creative Fit meter
+- Audience Expansion meter
+- Market Reach badge
+- Harmony or Expansion badge
+- Career Stage badge
+
+Keep each collaborator card compact.
+
+7. FINAL QUALITY RULES
+
+- No jargon.
+- No academic language.
+- No long paragraphs on main cards.
+- No overflowing text or tags.
+- Main screens should feel like a premium strategy dashboard, not a report.
+- Keep traceability for judges, but hide complexity until users click for details.

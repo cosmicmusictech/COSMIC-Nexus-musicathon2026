@@ -1,0 +1,144 @@
+MINIMAL-CHANGE UPDATE.
+
+Do NOT rebuild pages.
+Do NOT change layouts, components, routing, styling system, database structure, APIs, prompts, or architecture.
+
+Only update text structure and output formatting.
+
+========================================
+COSMIC ALIGNED
+========================================
+
+1. Move the mode explanation directly below the Harmony / Expansion toggle.
+
+Harmony Mode:
+"Find collaborators who naturally fit your sound, audience and story."
+
+Expansion Mode:
+"Find collaborators who can help you reach new audiences, markets and creative directions."
+
+Remove the current explanation banner from the bottom.
+
+----------------------------------------
+
+2. Remove the section title:
+
+"Strategic Alignment Vision"
+
+Replace with:
+
+"Why These Collaborators Make Sense"
+
+----------------------------------------
+
+3. Replace dense analytical paragraphs with three concise sections:
+
+Shared Strengths
+
+Growth Opportunity
+
+Recommended Collaboration Format
+
+Maximum:
+- 2 sentences per section
+- Plain English only
+- No academic language
+- No psychology terminology
+- No musicology terminology
+
+Forbidden examples:
+
+- proof anchored in
+- mythology framing
+- chorus-as-mantra
+- abandonment sensitivity
+- mortality stakes
+- narrative closure
+- confessional you-address
+
+Use artist-friendly language only.
+
+----------------------------------------
+
+4. Harmony Mode output should answer:
+
+"Why do these collaborators fit me?"
+
+Expansion Mode output should answer:
+
+"How do these collaborators help me grow?"
+
+========================================
+COSMIC SUPERNOVA
+========================================
+
+Do NOT redesign page.
+
+Keep existing cards and visual styling.
+
+----------------------------------------
+
+1. Remove:
+
+- Fan Actions
+- Content To Post This Week
+
+----------------------------------------
+
+2. Replace both sections with ONE section:
+
+"Superfan Growth Plan"
+
+----------------------------------------
+
+3. Structure output as:
+
+STEP 1
+Turn listeners into followers
+
+- 3 practical actions
+
+STEP 2
+Turn followers into community
+
+- 3 practical actions
+
+STEP 3
+Turn community into superfans
+
+- 3 practical actions
+
+----------------------------------------
+
+4. Every recommendation must be:
+
+- immediately understandable
+- executable by an artist
+- maximum 1 sentence
+- no academic language
+- no research language
+- no references to analytical evidence
+
+Forbidden phrases:
+
+- proof anchored in
+- emotional discharge
+- abandonment sensitivity
+- mythology framing
+- destiny narrative
+- relationship archetype
+- audience signal
+- lyrical proof
+
+----------------------------------------
+
+5. Final rule:
+
+Every output should pass this test:
+
+"Could a 16-year-old independent artist understand exactly what to do within 10 seconds?"
+
+If not, simplify further.
+
+Implement only these changes.
+Avoid touching unrelated code to minimize credit usage.
